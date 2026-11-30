@@ -9,9 +9,11 @@ import LearningInfo from "./LearningInfo";
 type ModulePageProps = {
   title: string;
   description: string;
+  dataPagePath: string;
+  learningPagePath: string;
 };
 
-export default function ModulePage({ title, description }: ModulePageProps) {
+export default function ModulePage({ title, description, dataPagePath, learningPagePath }: ModulePageProps) {
   return (
     <>
       <SiteHeader />
@@ -20,13 +22,13 @@ export default function ModulePage({ title, description }: ModulePageProps) {
           <aside className="flex flex-col items-start gap-4">
             <div className="flex flex-wrap items-center gap-3">
               <ReturnToMapButton />
-              <ReturnToDataButton />
+              <ReturnToDataButton dataPagePath={dataPagePath} />
             </div>
             <ModuleHeading
               title={title}
               description={description}
-              dataPagePath="/ModulePage"
-              learningPagePath="/LearningPage"
+              dataPagePath={dataPagePath}
+              learningPagePath={learningPagePath}
             />
             <LessonProgress />
           </aside>
