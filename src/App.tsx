@@ -22,11 +22,25 @@ export default function App() {
         <Route path="/DockWebcam/learning" element={<DockWebcamLearning />} />
         <Route
           path="/ModulePage"
-          element={<ModulePage title="Module Page" moduleDescription="Description of my module." dataPagePath="/ModulePage" learningPagePath="/LearningPage" />}
+          element={
+            <ModulePage
+              title="Module Page"
+              moduleDescription="Description of my module."
+              dataPagePath="/ModulePage"
+              learningPagePath="/LearningPage"
+            />
+          }
         />
         <Route
           path="/LearningPage"
-          element={<LearningPage title="Module Page" description="Description of my module." />}
+          element={
+            <LearningPage
+              title="Module Page"
+              description="Description of my module."
+              dataPagePath="/ModulePage"
+              learningPagePath="/LearningPage"
+            />
+          }
         />
       </Routes>
     </BrowserRouter>
