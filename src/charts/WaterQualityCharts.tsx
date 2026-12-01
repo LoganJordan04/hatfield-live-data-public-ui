@@ -1,18 +1,16 @@
 import { useEffect, useState } from "react";
+import type WaterQualityRecord from "../types/WaterQualityRecord";
+import { fetchWaterQualityData } from "../util/FetchWaterQuality";
 
 export default function WaterQualityCharts() {
-  const [data, setData] = useState(null);
+  const [data, setData] = useState<WaterQualityRecord[] | null>(null);
 
   useEffect(() => {
     // Fetch data from the CORIOLIX API endpoint
     const fetchData = async () => {
       try {
-        // Placeholder request fetching the last item from the SensorMixLg3 model
-        const response = await fetch(
-          "https://hmsc-cms.dri.oregonstate.edu/api/decimateData/?model=SensorMixLg3&last_item=1&format=json",
-        );
-        const jsonData = await response.json();
-        setData(jsonData);
+        const waterQualityData = await fetchWaterQualityData();
+        setData(waterQualityData);
       } catch (error) {
         console.error("Error fetching data:", error);
       }
