@@ -1,6 +1,16 @@
 import { useEffect, useState } from "react";
 import type WaterQualityRecord from "../types/WaterQualityRecord";
 import { fetchWaterQualityData } from "../util/FetchWaterQuality";
+import { 
+  LineChart, 
+  Line, 
+  XAxis, 
+  YAxis, 
+  CartesianGrid, 
+  Tooltip, 
+  Legend, 
+  ResponsiveContainer 
+} from "recharts";
 
 export default function WaterQualityCharts() {
   const [data, setData] = useState<WaterQualityRecord[] | null>(null);
@@ -18,10 +28,30 @@ export default function WaterQualityCharts() {
     fetchData();
   }, []);
 
+  function formatTimestamps(records: WaterQualityRecord[]): WaterQualityRecord[] {
+    return records.map(record => ({
+      ...record,
+      TIMESTAMP: new Date(record.TIMESTAMP).toLocaleString([], { timeZone: 'UTC' , hour: 'numeric', minute: '2-digit' })
+    }));
+  }
+
   return (
     <div>
-      <h1>Yaquina Water Quality Data</h1>
-      {data ? <pre>{JSON.stringify(data, null, 2)}</pre> : <p>Loading...</p>}
+      <div className="mb-4 mt-2 ml-1 mr-1">
+        <p>Estuaries like the Yaquina Bay are zones where freshwater meets saltwater. This chart displays the change in water depth and salinity over a day. Can you tell when it is high tide and when it is low tide? How might that affect the water quality, and the animals that live there?</p>
+      </div>
+      <ResponsiveContainer width="100%" height={600}>
+        <LineChart data={data ? formatTimestamps(data) : []}>
+          <CartesianGrid strokeDasharray="3 3" />
+          <XAxis dataKey="TIMESTAMP" />
+          <YAxis yAxisId="left" domain={[1, 5]} hide />
+          <YAxis yAxisId="right" orientation="right" domain={[32, 34]} hide/>
+          <Line yAxisId="left" type="monotone" dataKey="DEPTH" stroke="#8884d8" name="Depth (m)" />
+          <Line yAxisId="right" type="monotone" dataKey="SALINITY" stroke="#82ca9d" name="Salinity (ppt)" />
+          <Legend />
+          <Tooltip />
+        </LineChart>
+      </ResponsiveContainer>
     </div>
   );
 }
