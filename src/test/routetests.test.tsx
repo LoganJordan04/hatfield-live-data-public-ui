@@ -78,7 +78,7 @@ describe("Route Tests", () => {
     ).toBeInTheDocument();
 
     // Verify module description
-    expect(screen.getByText("View live footage from the dock webcam.")
+    expect(screen.getByText("View live footage from the underwater dock webcam.")
     ).toBeInTheDocument();
 
     // Verify part of learning description

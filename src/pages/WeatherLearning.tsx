@@ -4,7 +4,7 @@ export default function WeatherLearning() {
   return (
     <LearningPage
       title="Weather"
-      description="Explore the weather data collected from the Yaquina Bay estuary."
+      description="Explore the weather data collected by the weather station."
       dataPagePath="/Weather"
       learningPagePath="/Weather/learning"
     />

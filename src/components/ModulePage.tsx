@@ -37,9 +37,7 @@ export default function ModulePage({
             />
             <WhatDoesThisMeanContainer description={learningDescription} learningPagePath={learningPagePath} />
           </aside>
-          <div className="self-start">
-            <ModuleContentContainer DataTitle={title} content={content} />
-          </div>
+          <ModuleContentContainer DataTitle={title} content={content} />
         </div>
       </div>
     </>

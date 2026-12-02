@@ -4,7 +4,7 @@ export default function DockWebcamLearning() {
   return (
     <LearningPage 
       title="Underwater Dock Webcam"
-      description="View live footage from the dock webcam."
+      description="View live footage from the underwater dock webcam."
       dataPagePath="/DockWebcam"
       learningPagePath="/DockWebcam/learning"
     /> 
