@@ -38,7 +38,7 @@ export default function WaterQualityCharts() {
   return (
     <div>
       <div className="mb-4 mt-2 ml-1 mr-1">
-        <p>Estuaries like the Yaquina Bay are zones where freshwater meets saltwater. This chart displays the change in water depth and salinity over a day. Can you tell when it is high tide and when it is low tide? How might that affect the water quality, and the animals that live there?</p>
+        <p>Estuaries like the Yaquina Bay are zones where freshwater meets saltwater. This chart displays the change in water depth and salinity (saltiness) over a day. Can you tell when it is high tide and when it is low tide? How might that affect the water quality, and the animals that live there?</p>
       </div>
       <ResponsiveContainer width="100%" height={600}>
         <LineChart data={data ? formatTimestamps(data) : []}>
@@ -52,6 +52,7 @@ export default function WaterQualityCharts() {
           <Tooltip />
         </LineChart>
       </ResponsiveContainer>
+      <p>Note: Due to in-progress software update to the CORIOLIX API, live data is currently unavailable and previously collected data is displayed.</p>
     </div>
   );
 }
