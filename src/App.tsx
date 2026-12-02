@@ -2,12 +2,12 @@ import { BrowserRouter, Route, Routes } from "react-router-dom";
 import Home from "./pages/Home";
 import WaterQuality from "./pages/WaterQuality";
 import DockWebcam from "./pages/DockWebcam";
-import Weather from "./pages/weather";
 import ModulePage from "./components/ModulePage";
 import LearningPage from "./components/LearningPage";
 import WaterQualityLearning from "./pages/WaterQualityLearning";
 import DockWebcamLearning from "./pages/DockWebcamLearning";
 import WeatherLearning from "./pages/WeatherLearning";
+import Weather from "./pages/weather";
 
 export default function App() {
   return (
@@ -20,13 +20,28 @@ export default function App() {
         <Route path="/WaterQuality/learning" element={<WaterQualityLearning />} />
         <Route path="/Weather/learning" element={<WeatherLearning />} />
         <Route path="/DockWebcam/learning" element={<DockWebcamLearning />} />
+        <Route path="/Weather" element={<Weather />} />
         <Route
           path="/ModulePage"
-          element={<ModulePage title="Module Page" moduleDescription="Description of my module." dataPagePath="/ModulePage" learningPagePath="/LearningPage" />}
+          element={
+            <ModulePage
+              title="Module Page"
+              moduleDescription="Description of my module."
+              dataPagePath="/ModulePage"
+              learningPagePath="/LearningPage"
+            />
+          }
         />
         <Route
           path="/LearningPage"
-          element={<LearningPage title="Module Page" description="Description of my module." />}
+          element={
+            <LearningPage
+              title="Module Page"
+              description="Description of my module."
+              dataPagePath="/ModulePage"
+              learningPagePath="/LearningPage"
+            />
+          }
         />
       </Routes>
     </BrowserRouter>
