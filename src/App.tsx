@@ -20,13 +20,14 @@ export default function App() {
         <Route path="/WaterQuality/learning" element={<WaterQualityLearning />} />
         <Route path="/Weather/learning" element={<WeatherLearning />} />
         <Route path="/DockWebcam/learning" element={<DockWebcamLearning />} />
-        <Route path="/Weather" element={<Weather />} />
         <Route
           path="/ModulePage"
           element={
             <ModulePage
               title="Module Page"
               moduleDescription="Description of my module."
+              learningDescription="Plain language explanation here."
+              content="Content goes here."
               dataPagePath="/ModulePage"
               learningPagePath="/LearningPage"
             />

@@ -6,14 +6,14 @@ import ReturnToDataButton from "../buttons/ReturnToDataButton";
 import ModuleInfo from "./ModuleInfo";
 import LearningInfo from "./LearningInfo";
 
-type ModulePageProps = {
+type LearningPageProps = {
   title: string;
   description: string;
   dataPagePath: string;
   learningPagePath: string;
 };
 
-export default function ModulePage({ title, description, dataPagePath, learningPagePath }: ModulePageProps) {
+export default function LearningPage({ title, description, dataPagePath, learningPagePath }: LearningPageProps) {
   return (
     <>
       <SiteHeader />
