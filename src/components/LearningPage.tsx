@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import SiteHeader from "./SiteHeader";
 import ModuleHeading from "./ModuleHeading";
 import ReturnToMapButton from "../buttons/ReturnToMapButton";
@@ -9,11 +10,30 @@ import LearningInfo from "./LearningInfo";
 type LearningPageProps = {
   title: string;
   description: string;
+  stepTitle: string;
+  introduction: string;
+  content: ReactNode;
+  question: string;
+  optionA: string;
+  optionB: string;
+  optionC: string;
   dataPagePath: string;
   learningPagePath: string;
 };
 
-export default function LearningPage({ title, description, dataPagePath, learningPagePath }: LearningPageProps) {
+export default function LearningPage({
+  title, 
+  description, 
+  stepTitle,
+  introduction,
+  content, 
+  question, 
+  optionA, 
+  optionB, 
+  optionC, 
+  dataPagePath, 
+  learningPagePath,
+ }: LearningPageProps) {
   return (
     <>
       <SiteHeader />
@@ -34,7 +54,15 @@ export default function LearningPage({ title, description, dataPagePath, learnin
           </aside>
           <div className="flex flex-col gap-4 min-w-0">
             <ModuleInfo ModuleTitle={title} ModuleDescription={description} />
-            <LearningInfo />
+            <LearningInfo 
+              stepTitle={stepTitle}
+              introduction={introduction}
+              content={content}
+              question={question}
+              optionA={optionA}
+              optionB={optionB}
+              optionC={optionC}
+            />
           </div>
         </div>
       </div>

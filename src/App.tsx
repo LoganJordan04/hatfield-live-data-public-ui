@@ -39,6 +39,13 @@ export default function App() {
             <LearningPage
               title="Module Page"
               description="Description of my module."
+              stepTitle="Step title placeholder"
+              introduction="Introduction placeholder"
+              content="Content placeholder"
+              question="Question placeholder"
+              optionA="Option A placeholder"
+              optionB="Option B placeholder"
+              optionC="Option C placeholder"
               dataPagePath="/ModulePage"
               learningPagePath="/LearningPage"
             />

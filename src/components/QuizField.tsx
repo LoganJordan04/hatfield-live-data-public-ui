@@ -1,15 +1,27 @@
 import { useId, useState } from "react";
 
-export default function QuizField() {
-  const options = ["Option A", "Option B", "Option C"];
+type QuizFieldProps = {
+  question: string;
+  optionA: string;
+  optionB: string;
+  optionC: string;
+};
+
+export default function QuizField({
+  question, 
+  optionA, 
+  optionB, 
+  optionC, 
+ }: QuizFieldProps) {
+  const options = [optionA, optionB, optionC];
   const questionId = useId();
   const [selectedOption, setSelectedOption] = useState("");
 
   return (
     <fieldset className="flex flex-col items-start gap-3 relative self-stretch w-full flex-[0_0_auto]">
-      <legend className="relative w-fit font-bold text-black text-xl whitespace-nowrap">Question</legend>
+      <legend className="relative w-fit font-bold text-black text-xl whitespace-nowrap">{question}</legend>
       <p id={`${questionId}-description`} className="relative mt-2 w-fit text-body text-base whitespace-nowrap">
-        Choose one
+        Choose the correct answer
       </p>
       {options.map((option) => {
         const optionId = `${questionId}-${option.toLowerCase().replace(/\s+/g, "-")}`;
