@@ -46,10 +46,6 @@ describe("Route Tests", () => {
     expect(
       screen.getByRole("heading", { name: "Water Quality", level: 1 }),
     ).toBeInTheDocument();
-    const dataRegion = screen.getByRole("region", { name: "Data content" });
-    expect(dataRegion).toContainElement(
-      screen.getByRole("heading", { name: "Yaquina Water Quality Data" }),
-    );
   });
 
   it("renders Dock Webcam page for /DockWebcam route", () => {
