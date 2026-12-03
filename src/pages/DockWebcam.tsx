@@ -10,15 +10,15 @@ export default function DockWebcam() {
             instrument package. Guests at our HMSC Visitor Center may zoom and pan the camera view, and turn an LED
             light on and off. This camera's waterproof housing system was designed and built in the HMSC iLab. 
             Description sourced from: https://webcam.oregonstate.edu/krabby"
-      content=
-      {
+      content={
         <div className="aspect-video w-full overflow-hidden rounded-lg shadow-lg">
-            <iframe
-              className="h-full w-full"
-              src="https://www.youtube.com/embed/_hg-GqSFD8A?autoplay=1"
-              title="Underwater Dock Webcam"
-              allowFullScreen
-            />
+          <iframe
+            className="h-full w-full"
+            src="https://www.youtube.com/embed/_hg-GqSFD8A?autoplay=1&mute=1&controls=0&rel=0&playsinline=1"
+            title="Underwater Dock Webcam"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            allowFullScreen
+          />
         </div>
       }
       dataPagePath="/DockWebcam"
