@@ -14,7 +14,7 @@ export default function DockWebcam() {
         <div className="aspect-video w-full overflow-hidden rounded-lg shadow-lg">
           <iframe
             className="h-full w-full"
-            src="https://www.youtube.com/embed/_hg-GqSFD8A?autoplay=1&mute=1&controls=0&rel=0&playsinline=1"
+            src="https://www.youtube.com/embed/_hg-GqSFD8A?autoplay=1&mute=1&controls=1&rel=0&playsinline=1"
             title="Underwater Dock Webcam"
             allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
             allowFullScreen

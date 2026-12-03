@@ -88,7 +88,7 @@ describe("Route Tests", () => {
     // Verify embedded Youtube video
     const iframe = screen.getByTitle("Underwater Dock Webcam");
     expect(iframe).toBeInTheDocument();
-    expect(iframe).toHaveAttribute("src", "https://www.youtube.com/embed/_hg-GqSFD8A?autoplay=1");
+    expect(iframe).toHaveAttribute("src", "https://www.youtube.com/embed/_hg-GqSFD8A?autoplay=1&mute=1&controls=1&rel=0&playsinline=1");
     expect(iframe).toHaveAttribute("allowfullscreen");
   });
 
