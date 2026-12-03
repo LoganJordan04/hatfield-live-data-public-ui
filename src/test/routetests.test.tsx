@@ -72,7 +72,24 @@ describe("Route Tests", () => {
 
   it("renders Dock Webcam page for /DockWebcam route", () => {
     renderRoute("/DockWebcam");
-    expect(screen.getByText(/Dock Webcam/i)).toBeInTheDocument();
+
+    // Verify page heading
+    expect(screen.getByRole("heading", { name: "Underwater Dock Webcam", level: 1 })
+    ).toBeInTheDocument();
+
+    // Verify module description
+    expect(screen.getByText("View live footage from the underwater dock webcam.")
+    ).toBeInTheDocument();
+
+    // Verify part of learning description
+    expect(screen.getByText(/This camera is mounted one meter above the bottom/)
+    ).toBeInTheDocument();
+
+    // Verify embedded Youtube video
+    const iframe = screen.getByTitle("Underwater Dock Webcam");
+    expect(iframe).toBeInTheDocument();
+    expect(iframe).toHaveAttribute("src", "https://www.youtube.com/embed/_hg-GqSFD8A?autoplay=1&mute=1&controls=1&rel=0&playsinline=1");
+    expect(iframe).toHaveAttribute("allowfullscreen");
   });
 
   it("renders Weather page for /Weather route", () => {
