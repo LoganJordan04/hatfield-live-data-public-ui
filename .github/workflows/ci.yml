@@ -1,8 +1,14 @@
-name: CI
+name: CI and Deploy
 
 on:
+  push:
+    branches: ["main"]
   pull_request:
     branches: ["main"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
 
 jobs:
   build:
@@ -24,5 +30,48 @@ jobs:
       - name: Run tests
         run: npm run test:run
 
-      - name: Run production build
+      - name: Verify weather Worker URL
+        run: |
+          case "$VITE_WEATHER_URL" in
+            https://*) ;;
+            *)
+              echo "::error::Set the VITE_WEATHER_URL repository variable to the public HTTPS weather Worker URL."
+              exit 1
+              ;;
+          esac
+        env:
+          VITE_WEATHER_URL: ${{ vars.VITE_WEATHER_URL }}
+
+      - name: Build site
         run: npm run build
+        env:
+          VITE_WEATHER_URL: ${{ vars.VITE_WEATHER_URL }}
+
+      - name: Create GitHub Pages fallback
+        run: cp dist/index.html dist/404.html
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: ./dist
+
+  deploy:
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    concurrency:
+      group: pages
+      cancel-in-progress: false
+    steps:
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5

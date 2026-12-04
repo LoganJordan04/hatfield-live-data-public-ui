@@ -116,13 +116,14 @@ A change is ready to merge when its pull request has been reviewed and the CI pr
 ## CI/CD
 
 - **Platform:** GitHub Actions.
-- **Workflow:** `.github/workflows/ci.yml` (GitHub Actions; pull requests targeting `main`).
-- **Steps:** Checkout, set up Node.js 20 with npm cache, run `npm ci`, then `npm run build`.
+- **Workflow:** `.github/workflows/ci.yml` runs tests and builds on pull requests and pushes to `main`; successful pushes to `main` deploy to GitHub Pages.
+- **Pages fallback:** The build copies `dist/index.html` to `dist/404.html` so BrowserRouter routes can load on GitHub Pages. Vite's base path and the router basename must match the Pages site path.
+- **GitHub setup:** Set the repository's Pages source to **GitHub Actions** in Settings → Pages. Add a repository Actions variable named `VITE_WEATHER_URL` with the public HTTPS weather Worker URL in Settings → Secrets and variables → Actions → Variables.
+- **Weather Worker:** The URL is embedded in the public build and must not contain secrets. The Worker must allow browser requests from the deployed Pages origin and return the weather data format expected by the app.
 - **Local equivalent:** `npm ci` and `npm run build`.
 - **Viewing logs:** Open the Actions tab, pick the run, then pick the job.
 - **Re-running jobs:** In the run, select Re-run jobs.
 - **Before merge:** Check that the CI build passes and address review feedback. Any additional approval rules are configured in GitHub.
-- No deployment or release workflow is documented in the repository.
 
 ## Security & Secrets
 
@@ -146,7 +147,7 @@ Code comments explain why, not what. Add TSDoc to exported functions and compone
 
 ## Release Process
 
-No release, deployment, versioning, or rollback process is currently defined in the repository. Update this section when a release target and process are established.
+Successful pushes to `main` deploy the site to GitHub Pages after the workflow's tests and build pass. No separate versioning or rollback process is defined; follow the repository's GitHub settings and team practice if a deployment needs to be reverted.
 
 ## Support & Contact
 

@@ -11,7 +11,11 @@ export default function SiteHeader() {
         aria-label="Hatfield Marine Science Center home"
         className="shrink-0 rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-body"
       >
-        <img className="h-12" src="/logos/osu-hatfield-horizontal.webp" alt="" />
+        <img
+          className="h-12"
+          src={`${import.meta.env.BASE_URL}logos/osu-hatfield-horizontal.webp`}
+          alt=""
+        />
       </Link>
       <div className="flex min-w-0 flex-col items-start">
         <h1 className="text-lg font-bold text-black">Hatfield Marine Science Center</h1>
