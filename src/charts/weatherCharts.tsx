@@ -96,6 +96,8 @@ export function WeatherChart({ records, dataKey, label, unit, range }: Props) {
           <Tooltip
             labelFormatter={(t) => new Date(t as number).toLocaleString([], { timeZone: 'UTC' })}
             formatter={(v) => [`${Number(v).toFixed(2)} ${unit}`, label]}
+            isAnimationActive={false}
+            wrapperStyle={{ pointerEvents: "none", zIndex: 1000 }}
           />
           <Line
             type="monotone"
