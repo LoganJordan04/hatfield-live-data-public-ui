@@ -15,7 +15,7 @@ Report conduct concerns to [Logan Jordan](mailto:jordanlo@oregonstate.edu).
 **Prerequisites**
 
 - Git
-- Node.js
+- Node.js 22 (matches GitHub Actions)
 - npm (ships with Node)
 
 **Setup**
@@ -36,7 +36,7 @@ The app runs at the local URL Vite prints in the terminal.
 | `npm run build`   | Create a production build          |
 | `npm run preview` | Serve the production build locally |
 
-No environment file is currently required for the app. If configuration is added, document the required variable names and safe local setup here; never put secrets in client-side `VITE_` variables.
+Weather data uses a public Worker URL in production. For a local production build, create an ignored `.env.local` file with `VITE_WEATHER_URL=https://your-public-worker-url` (replace the example with the deployed Worker URL). This value is included in the browser bundle, so it must be public and contain no credentials. The Vite development server proxies weather requests locally.
 
 ## Branching & Workflow
 
@@ -118,8 +118,8 @@ A change is ready to merge when its pull request has been reviewed and the CI pr
 - **Platform:** GitHub Actions.
 - **Workflow:** `.github/workflows/ci.yml` runs tests and builds on pull requests and pushes to `main`; successful pushes to `main` deploy to GitHub Pages.
 - **Pages fallback:** The build copies `dist/index.html` to `dist/404.html` so BrowserRouter routes can load on GitHub Pages. Vite's base path and the router basename must match the Pages site path.
-- **GitHub setup:** Set the repository's Pages source to **GitHub Actions** in Settings → Pages. Add a repository Actions variable named `VITE_WEATHER_URL` with the public HTTPS weather Worker URL in Settings → Secrets and variables → Actions → Variables.
-- **Weather Worker:** The URL is embedded in the public build and must not contain secrets. The Worker must allow browser requests from the deployed Pages origin and return the weather data format expected by the app.
+- **GitHub setup:** Set the repository's Pages source to **GitHub Actions** in Settings → Pages. Add a repository Actions variable named `VITE_WEATHER_URL` with the public HTTPS weather Worker URL in Settings → Secrets and variables → Actions → Variables. Push or merge to `main` to deploy; pull requests only run checks.
+- **Weather Worker:** Deploy `worker/src/index.js` separately as a public HTTPS Worker. The URL is embedded in the public build and must not contain secrets. The Worker CORS allowlist must include the deployed Pages origin (`https://loganjordan04.github.io`) and return the weather data format expected by the app. The checked-in Worker source includes that origin.
 - **Local equivalent:** `npm ci` and `npm run build`.
 - **Viewing logs:** Open the Actions tab, pick the run, then pick the job.
 - **Re-running jobs:** In the run, select Re-run jobs.
