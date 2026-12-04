@@ -12,17 +12,21 @@ An education and exploration-focused web app for the Hatfield Marine Science Cen
 
 ## Interfaces
 
+### Home Page
+
+The landing page of the site is built around an interactive SVG map of the HMSC campus. The map can be explored with zoom and click-and-drag movement functionality. Different buildings around the campus are assigned to different vector groups, and the map contains icons for each module which are anchored to a building on the map.
+
 ### Modules
 
 The content of the site is divided into modules, each focused on a different live data stream or area of interest at the HMSC, and each with a learning outcome based around its content. Users will interact with modules by viewing the data or information presented on the 'data page' and evaluating the learning outcomes by responding to questions on the 'learning page' of the module.
 
 ### Routing: 
 
-React Router uses BrowserRouter to route between each module from the home, e.g. /seawater or /weather. The home page features an interactive map of the HMSC, and links to each module will be placed as buttons whose location on the map corresponds to their real-life location at Hatfield. Clicking these links will allow users to navigate to the corresponding module.
+React Router uses BrowserRouter to route between each module from the home, e.g. /seawater or /weather. The home page features an interactive map of the HMSC, and links to each module will be placed as buttons whose location on the map corresponds to their real-life location at Hatfield. Clicking these links will allow users to navigate to the corresponding module's data page. From the data page, users can also navigate to the module's learning page and vice versa.
 
 ### Data Visualizations: 
 
-Data received from each module's live data source will be translated and visualized according to the format and learning outcomes of that module, rather than being presented as raw data. For example, weather data will be formatted into a readable table and water quality parameters will be formatted into a time series chart.
+Data received from each module's live data source will be translated and visualized according to the format and learning outcomes of that module, rather than being presented as raw data. Weather data is formatted into a text-based display of current or average readings over the last day/week/month, as well as a time series line chart which can be configured to show a variety of parameters over each time frame. The water quality data will also be visualized as a time series displaying the recorded water depth and salinity over a 24hr period.
 
 ## Data Model
 
