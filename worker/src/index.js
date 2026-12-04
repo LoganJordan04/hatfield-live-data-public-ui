@@ -1,13 +1,16 @@
 const UPSTREAM = "https://ahi.ceoas.oregonstate.edu/archive/current/HMSC_current.dat";
 const ALLOWED_ORIGINS = [
   "http://localhost:5173",
+  "https://loganjordan04.github.io",
 ];
 
 export default {
   async fetch(request) {
     const origin = request.headers.get("Origin") ?? "";
     const cors = {
-      "Access-Control-Allow-Origin": ALLOWED_ORIGINS.includes(origin) ? origin : ALLOWED_ORIGINS[0],
+      ...(ALLOWED_ORIGINS.includes(origin)
+        ? { "Access-Control-Allow-Origin": origin }
+        : {}),
       "Access-Control-Allow-Methods": "GET, OPTIONS",
       "Vary": "Origin",
     };

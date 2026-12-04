@@ -20,10 +20,10 @@ _Screenshot will go here._
 
 ## Run locally
 
-You will need [Node.js](https://nodejs.org/) and npm.
+You will need [Node.js 22](https://nodejs.org/) and npm (the GitHub Actions build uses Node 22).
 
 ```bash
-npm install
+npm ci
 npm run dev
 ```
 
