@@ -59,8 +59,16 @@ export function parseWeatherText(text: string): WeatherRecord[] {
 }
 
 // Fetches and parses the weather records. The caller handles failures.
+const WEATHER_URL: string = import.meta.env.DEV
+  ? '/api/weather' // handled by the Vite dev proxy
+  : import.meta.env.VITE_WEATHER_URL; // your Worker URL in production
+
 export async function fetchAllWeather(): Promise<WeatherRecord[]> {
-  const response = await fetch('/api/weather');
+  if (!WEATHER_URL) {
+    throw new Error('VITE_WEATHER_URL is not set');
+  }
+
+  const response = await fetch(WEATHER_URL);
 
   if (!response.ok) {
     throw new Error(`HTTP error! status: ${response.status}`);

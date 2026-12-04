@@ -18,5 +18,6 @@ export default defineConfig({
         rewrite: (path) => path.replace(/^\/api\/weather/, '/archive/current/HMSC_current.dat'),
       }
     }
-  }
+  },
+  base: '/hatfield-live-data-public-ui/',
 });

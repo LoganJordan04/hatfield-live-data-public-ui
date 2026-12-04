@@ -20,10 +20,10 @@ _Screenshot will go here._
 
 ## Run locally
 
-You will need [Node.js](https://nodejs.org/) and npm.
+You will need [Node.js 22](https://nodejs.org/) and npm (the GitHub Actions build uses Node 22).
 
 ```bash
-npm install
+npm ci
 npm run dev
 ```
 
@@ -35,6 +35,8 @@ To build and preview the production version locally:
 npm run build
 npm run preview
 ```
+
+Production builds need the public weather Worker URL. Set `VITE_WEATHER_URL` in an ignored `.env.local` file before building locally. In GitHub, configure it as a repository Actions variable; see the CI/CD section in [CONTRIBUTING.md](CONTRIBUTING.md). This URL is included in the public site bundle, so it must not contain credentials or other secrets.
 
 ## Useful commands
 
