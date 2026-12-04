@@ -19,7 +19,7 @@ function windowRows(records: WeatherRecord[], ms: number): WeatherRecord[] {
 const DAY = 24 * 60 * 60 * 1000;
 const HOUR = 60 * 60 * 1000;
 
-type Range = 'day' | 'week' | 'month';
+export type Range = 'day' | 'week' | 'month';
 
 // How far back each range looks (Infinity = whole file)
 const RANGE_MS: Record<Range, number> = { day: DAY, week: 7 * DAY, month: Infinity };

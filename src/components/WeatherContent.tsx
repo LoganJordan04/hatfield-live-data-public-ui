@@ -1,8 +1,8 @@
 import { useEffect, useState } from "react";
 import type WeatherRecord from "../types/weathertype";
 import { fetchWeather, startWeatherPolling } from "./WeatherData";
-import { WeatherChart } from "../charts/weatherCharts";
 import ReadableWeather from "./ReadableWeather";
+import WeatherChartContent from "./WeatherChartContent";
 
 export default function WeatherContent() {
   const [weather, setWeather] = useState<WeatherRecord[] | null>(null);
@@ -12,6 +12,7 @@ export default function WeatherContent() {
   const [weeklyAvg, setWeeklyAvg] = useState<Record<string, number | null> | null>(null);
   const [monthlyAvg, setMonthlyAvg] = useState<Record<string, number | null> | null>(null);
   const [showChart, setShowChart] = useState(false);
+  const [showReadableWeather, setShowReadableWeather] = useState(true);
   const [timestamp, setTimestamp] = useState<"current" | "daily" | "weekly" | "monthly">("current");
 
 useEffect(() => {
@@ -45,7 +46,7 @@ return () => {
 };
 }, []);
 
-  const latestWeather = weather?.[weather.length - 1];
+  const latestWeather = weather?.[weather.length - 1] ?? null;
   const minutesRemaining = Math.ceil(secondsLeft / 60);
 
   return (
@@ -59,17 +60,20 @@ return () => {
           {latestWeather && " Showing the most recent readings we have."}
         </p>
       )}
-      <button className="mr-2 cursor-pointer rounded bg-blue-500 px-4 py-2 text-white hover:bg-blue-600" onClick={() => setTimestamp("current")}>
+      <button className="mr-2 cursor-pointer rounded bg-blue-500 px-4 py-2 text-white hover:bg-blue-600" onClick={() => {setTimestamp("current"); setShowReadableWeather(true); setShowChart(false)}}>
         Current
       </button>
-      <button className="mr-2 cursor-pointer rounded bg-blue-500 px-4 py-2 text-white hover:bg-blue-600" onClick={() => setTimestamp("daily")}>
+      <button className="mr-2 cursor-pointer rounded bg-blue-500 px-4 py-2 text-white hover:bg-blue-600" onClick={() => {setTimestamp("daily"); setShowReadableWeather(true); setShowChart(false)}}>
         Daily
       </button>
-      <button className="mr-2 cursor-pointer rounded bg-blue-500 px-4 py-2 text-white hover:bg-blue-600" onClick={() => setTimestamp("weekly")}>
+      <button className="mr-2 cursor-pointer rounded bg-blue-500 px-4 py-2 text-white hover:bg-blue-600" onClick={() => {setTimestamp("weekly"); setShowReadableWeather(true); setShowChart(false)}}>
         Weekly
       </button>
-      <button className="mr-2 cursor-pointer rounded bg-blue-500 px-4 py-2 text-white hover:bg-blue-600" onClick={() => setTimestamp("monthly")}>
+      <button className="mr-2 cursor-pointer rounded bg-blue-500 px-4 py-2 text-white hover:bg-blue-600" onClick={() => {setTimestamp("monthly"); setShowReadableWeather(true); setShowChart(false)}}>
         Monthly
+      </button>
+      <button className="mt-4 cursor-pointer rounded bg-green-500 px-4 py-2 text-white hover:bg-green-600" onClick={() => {setShowChart(!showChart); setShowReadableWeather(!showReadableWeather)}}>
+        {showChart ? "Hide" : "Show"} Weather Chart
       </button>
 
       {weather === null ? (
@@ -78,7 +82,7 @@ return () => {
         ) : (
           <p>Loading weather data...</p>
         )
-      ) : latestWeather ? (
+      ) : showReadableWeather ? (
         <div>
           {timestamp === "current" && (
             <div>
@@ -106,18 +110,7 @@ return () => {
           )}
         </div>
       ) : (
-        <p>No weather readings are available right now.</p>
-      )}
-      <button
-        onClick={() => setShowChart(!showChart)}
-        className="mt-4 cursor-pointer rounded bg-green-500 px-4 py-2 text-white hover:bg-green-600"
-      >
-        {showChart ? "Hide" : "Show"} Weather Chart
-      </button>
-      {showChart && weather && (
-        <div className="mt-4">
-          <WeatherChart records={weather} dataKey="AvgAT" label="Air Temperature" unit="°F" range="day" />
-        </div>
+        <WeatherChartContent weather={weather} />
       )}
     </main>
   );
