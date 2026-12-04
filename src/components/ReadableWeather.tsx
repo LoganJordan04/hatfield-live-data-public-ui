@@ -1,6 +1,6 @@
 import type WeatherRecord from "../types/weathertype";
 
-type WeatherValues = WeatherRecord | Record<string, number | null>;
+export type WeatherValues = WeatherRecord | Record<string, number | null>;
 
 const WEATHER_LABELS: Record<string, string> = {
   AWS: "Average Wind Speed",
