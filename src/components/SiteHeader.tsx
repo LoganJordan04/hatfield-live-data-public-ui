@@ -12,7 +12,7 @@ export default function SiteHeader() {
           aria-label="Oregon State University Hatfield Marine Science Center home"
           className="rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-body"
         >
-          <img className="h-10 w-auto sm:h-12" src="/images/osu-horizontal.webp" alt="" />
+          <img className="h-10 w-auto sm:h-12" src={`${import.meta.env.BASE_URL}images/osu-horizontal.webp`} alt="" />
         </Link>
       </div>
       <div className="self-stretch border-l border-border" aria-hidden="true" />
