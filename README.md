@@ -4,10 +4,7 @@ A public-facing project for bringing Hatfield Marine Science Center's live data 
 
 The experience is being designed for curious visitors ages 8 and up. It should use plain language and be accessible.
 
-_Screenshot will go here._
-
-<!-- Add a screenshot or concept image at `docs/images/project-preview.png`, then uncomment this line. -->
-<!-- ![Preview of the Hatfield Live Data Public UI](docs/images/project-preview.png) -->
+![Preview of the Hatfield Live Data Public UI](public/images/project-preview.webp)
 
 [View Interactive Figma Prototype](https://www.figma.com/proto/zbNyZ4uyKfRHmYtXFDH9lE/Hatfield-UI?node-id=55-1048&viewport=156%2C257%2C0.29&t=SJcbC7po2oLYuwfL-1&scaling=scale-down&content-scaling=fixed&starting-point-node-id=55%3A1048&page-id=0%3A1)
 
