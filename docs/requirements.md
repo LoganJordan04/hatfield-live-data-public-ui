@@ -14,6 +14,10 @@ The Hatfield Marine Science Center hosts four live data streams on various serve
 
 - FR-4 (Must: it is one of the required data streams to display): A user can see the live Youtube video from the Underwater Dock Webcam at the HMSC. Acceptance: A user can click a button on the map to see the Underwater Dock Webcam, with its feed shown through a live Youtube video, as well as see some information about the camera.
 
+- FR-5 (Must: it is one of the required data streams to display): A user can see the relevant data from the Yaquina Water Quality instrument at the HMSC. Acceptance: A user can click a button on the map to see the Yaquina Water Quality data displayed on a graph, including depth and salinity measurements.
+
+- FR-6 (Must: it is important to use OSU branding properly): A user can see proper use and integration of OSU branding throughout the website. Acceptance: A user can see the OSU branded site header, an info card containing links, partner logos, and copyright, and appropriate use of OSU theming and colors throughout the website. 
+
 ## Non-functional requirements
 
 - NFR-1 (Should: it is frustrating to use a slow website): The website and its elements loads in under 2 seconds on any Wi-Fi network.
@@ -30,13 +34,17 @@ The Hatfield Marine Science Center hosts four live data streams on various serve
 
 - C-3: Access to the data streams' data was specified by Marnie, since the HMSC has dock instruments that collect the data that she manages.
 
+- C-4: Most of the OSU branding was provided by Marnie, and the OSU branding UI guidelines are from https://communications.oregonstate.edu/brand-guide/visual-identity.
+
+- C-5: We do not have control over the uptime or sources of the data streams, so if their source goes down, live data will be unavailable for the time being.
+
 ## Success metrics
 
-- SM-1: All data streams showcased on website: 4 data streams (data gathered from websites and/or API).
+- SM-1: All data streams showcased on website: 4 data streams (data gathered from websites, text files, and/or API).
 
-- SM-2: Users that use the website meet the learning outcomes: All learning outcomes met for the respective modules/data streams (learning outcomes come from Marnie Zirbel's Box files).
+- SM-2: Users that use the website meet the learning outcomes: All learning outcomes met for the respective modules/data streams, meaning users got at least 75% of the questions right on the learning page for their chosen data stream (learning outcomes come from Marnie Zirbel's Box files).
 
-- SM-3: Users that use the website in general: Users are engaged and easily able to see the data from the 4 data streams (Conduct surveys with general public and visitors at the HMSC to gather responses and reactions to the website).
+- SM-3: Users that use the website in general: Users are engaged and easily able to see the data from the 4 data streams, and users spend at least 8 minutes exploring the website (Conduct surveys with general public and visitors at the HMSC to gather responses and reactions to the website).
 
 ## Non-goals
 
@@ -50,6 +58,7 @@ The Hatfield Marine Science Center hosts four live data streams on various serve
 
 ## Open questions
 
-- OQ-1: How do we access the Pumped Seawater SCADA data stream, through a website or API? Owner: Logan Jordan, we've already asked our project partner about it and are hoping to get access to it by the end of fall term.
+- OQ-1: How do we access the Pumped Seawater SCADA data stream, through a website or API? Owner: Logan Jordan, we've already asked our project partner about it and are hoping to get access to it by the start of winter term.
 
-- OQ-2: What feedback do you have for our Figma mockups, as well as our progress so far on our website? Owner: Alexander Jiang, our project partner is currently on medical leave so we're hoping to get feedback from her as soon as she comes back.
+- OQ-2: How do we deploy our website on the same OSU/HMSC server as the HMSC website: https://hmsc.oregonstate.edu/? We will need to confirm OSU/HMSC IT approval and discuss hosting access. Owner: Alexander Jiang, coordinate between Marnie and OSU IT about this starting in winter term.
+
