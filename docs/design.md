@@ -37,7 +37,7 @@ Different data streams are accessed through different methods, and in different 
 - Pumped Water SCADA: retrieval method and format TBD
 - Underwater/Bay Webcams: Embedded live YouTube video stream.
   - This data will undergo no transformation, as the live video stream can be directly embedded and viewed in its existing format.
-- Weather Station Data: We do not have access to the data on the CEOAS servers, but the data is available via a text file which updates at regular intervals, we will access the data by retrieving and parsing that file at 15-minute intervals via a proxy server.
+- Weather Station Data: We do not have access to the data on the CEOAS servers, but the data is available via a text file (retrieved at https://ahi.ceoas.oregonstate.edu/archive/current/HMSC_current.dat) which updates at regular intervals, we will access the data by retrieving and parsing that file at 15-minute intervals via a proxy server.
   - Weather data can be viewed as the current reading as well as daily/weekly/monthly averages, and each time range can be visualized as a line chart using Recharts.
 In case of a live data source being broken, down for maintenance, or otherwise inaccessible, the status will be reported within the module, and sample data may be stored used as a placeholder to preserve the learning outcomes (e.g. previous weather data or water quality measurements).
 
