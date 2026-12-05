@@ -46,10 +46,22 @@ export default function WaterQualityCharts() {
           <XAxis dataKey="TIMESTAMP" />
           <YAxis yAxisId="left" domain={[1, 5]} hide />
           <YAxis yAxisId="right" orientation="right" domain={[32, 34]} hide/>
-          <Line yAxisId="left" type="monotone" dataKey="DEPTH" stroke="#8884d8" name="Depth (m)" />
-          <Line yAxisId="right" type="monotone" dataKey="SALINITY" stroke="#82ca9d" name="Salinity (ppt)" />
+          <Line 
+            yAxisId="left" 
+            type="monotone" 
+            dataKey="DEPTH" 
+            stroke="#8884d8" 
+            name="Depth (m)" />
+          <Line 
+            yAxisId="right" 
+            type="monotone" 
+            dataKey="SALINITY" 
+            stroke="#82ca9d" 
+            name="Salinity (ppt)" />
           <Legend />
-          <Tooltip />
+          <Tooltip 
+            isAnimationActive={false} 
+            wrapperStyle={{ pointerEvents: "none", zIndex: 1000 }} />
         </LineChart>
       </ResponsiveContainer>
       <p>Note: Due to in-progress software update to the CORIOLIX API, live data is currently unavailable and previously collected data is displayed.</p>

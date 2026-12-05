@@ -22,8 +22,14 @@ The mission is to make marine science accessible and relevant to the public. The
 
 ## Stack and layout
 
-- React 19, TypeScript, Vite 8, and Tailwind CSS 4.
+- React 19, React Router, TypeScript, Vite 8, and Tailwind CSS 4.
+- Recharts provides data visualizations; Lucide React provides icons.
+- Vitest, Testing Library, and jsdom provide component and route tests.
 - `src/`: application source.
+- `src/pages/`: top-level Weather, Water Quality, and Dock Webcam pages.
+- `src/components/`: shared page shells and learning components.
+- `src/map/`: interactive map and viewport/anchor behavior.
+- `src/test/`: Vitest setup and tests.
 - `public/`: static assets served by Vite.
 - `docs/`: project design and decision records.
 - `npm` is the package manager; use the committed `package-lock.json` with `npm ci` for a clean install.
@@ -44,10 +50,13 @@ Available checks and development commands:
 | `npm run lint`         | Run ESLint, including configured accessibility rules             |
 | `npm run typecheck`    | Check TypeScript without emitting files                          |
 | `npm run format:check` | Check formatting with Prettier                                   |
+| `npm run test:run`     | Run the Vitest suite once                                        |
 | `npm run build`        | Run TypeScript build checks and create the Vite production build |
 | `npm run preview`      | Preview the production build locally                             |
 
-CI runs `npm ci` and `npm run build` for pull requests targeting `main`. There is currently no test runner or test script in `package.json`; do not assume `npm test` exists. See [CONTRIBUTING.md](CONTRIBUTING.md) for the current Definition of Done and pull request guidance.
+CI runs `npm ci`, `npm run test:run`, and `npm run build` for pull requests targeting `main`. See [CONTRIBUTING.md](CONTRIBUTING.md) for the current Definition of Done and pull request guidance.
+
+For local weather data, the development Vite server proxies `/api/weather`. A production build requires the public `VITE_WEATHER_URL` variable to contain an HTTPS weather Worker URL. It is included in the browser bundle and must never contain credentials or secrets.
 
 ## Code and accessibility conventions
 
@@ -71,6 +80,5 @@ Add or update these instructions when the team establishes the relevant guidance
 
 - Design guide: link the source of truth for visual patterns, content tone, and accessibility decisions.
 - Data integrations: document public-safe source configuration and expected behavior when a stream is unavailable.
-- Testing: add the test framework, exact local commands, and CI checks when a test suite is introduced.
 - Deployment: document the hosting target, release steps, and rollback process once they are decided.
 - Architecture: update the module map as the application grows or its structure changes.
