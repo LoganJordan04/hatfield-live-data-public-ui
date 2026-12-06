@@ -185,7 +185,9 @@ R-5 We currently are deciding whether to web scrape the data (harder) from the W
 
 R-6 Our project partner is currently on medical leave, so we have not been able to get feedback on the Figma mockups we've made as well as our progress so far on the website; if our project partner does not like the UI then we may have to revert hours of work: Closed since we had a Teams meeting with Marnie recently after she came back from medical leave, and she generally gave positive feedback and liked our Figma mockups and website progress so far. We can continue developing the website and the UI in the original direction we intended. 
 
-# Hatfield Live Data Public UI
+# README
+
+## Hatfield Live Data Public UI
 
 A public-facing project for bringing Hatfield Marine Science Center's live data into one welcoming place. The goal is to help visitors explore the streams, learn what the readings mean, and wonder how they might be connected.
 
