@@ -14,6 +14,39 @@ https://github.com/LoganJordan04/hatfield-live-data-public-ui
 
 Hash: a030680e7dd66b56500f4734775284d3e37fcb21
 
+# Milestones
+
+## Walking Skeleton Deployed
+
+Our prototype is currently deployed to GitHub Pages at [https://loganjordan04.github.io/hatfield-live-data-public-ui/](https://loganjordan04.github.io/hatfield-live-data-public-ui/)
+
+## Definition of Shipped
+
+### 1. What Shipped Means Here
+
+For this project, shipped means a publicly accessible website that’s hosted on an OSU Hatfield Marine Science Center (HMSC) server, the same as where the HMSC website is hosted: https://hmsc.oregonstate.edu/. The website will contain a map of the HMSC, that is able to display data from the four required data streams through inclusive UI and OSU branding. There will also be learning outcomes implemented to help users of the website learn something from the data. The website will also be displayed at one of the exhibits at the HMSC on a monitor, where visitors at the HMSC can interact and explore the website exhibit. We aim to reach the top level of the outcome ladder, where people outside of the team depend on the website, since it will be displayed at an exhibit to hopefully draw visitor attention at the HMSC.
+
+### 2. Success Metrics
+
+| Metric | Target | How measured / instrumented | Instrumentation live by |
+| --- | --- | --- | --- |
+| Users interacting with the exhibit/website when it is on display	 | Out of 10 people/users in the Hatfield Marine Science Center Visitors Center, 7 will stop to see our web app/exhibit.	 | This will be measured quantitatively by us observing people in the Visitors Center and if they choose to use our web app unprompted.	 | This will be done by week 8 of Winter term and we will observe visitors in the center for 1 hour. |
+| Users are able to correctly answer all questions in the learning modules	 | Out of 10 users, 9 of them are able to correctly answer each question in the learning modules	 | This will be measured by having users of different age ranges at Hatfield Marine Science Center who are specifically visitors and not experts view the learning modules and then attempt to answer the questions.	 | This will be done by week 8 of Winter term and we will ask at least 30 different users to try and answer the questions, making sure to include users of different ages.	 |
+
+### 3. Prerequisites and Lead Times
+
+| Prerequisite | Estimated lead time | Owner | Start by | Status |
+| --- | --- | --- | --- | --- |
+| Get access to the pumped seawater data source. | Several weeks. This depends on the source owner’s response and access process. | Logan Jordan | Winter term | Requested through Marnie. Access remains an open risk. |
+| Confirm learning content with project partner Marnie Zirbel. | Allow several weeks after partner availability to review and respond to feedback. | Levi Cook | Fall term | Pending. Marnie is working on the learning content and outcomes. |
+| Confirm HMSC/OSU IT approval and hosting access. | Several weeks or longer if hosting or review requires a queue. | Alexander Jiang | Winter term | Hosting location is undecided. Current temporary deployment is GitHub Pages. |
+| Arrange visitor observations and learning module testing at the Visitor Center. | Allow several weeks to coordinate timing, staff approval, and participant access. | John Paul Igloria | Spring term | Not started. The proposed metrics require observing and recruiting visitors. |
+
+### 4. User Access Plan
+
+Users will be people curious to learn about the HMSC, both in-person at the visitor center exhibit and online users of the website. Our plan to reach the users is to hold live user testing sessions in-person at the visitor center. We will directly observe and survey people who interact with the site at the live exhibit to get feedback from their perspectives. This will be coordinated with our project partner, who will also serve as an evaluator of the product. Her perspective as a domain expert with in-depth knowledge of the science and data behind the site will allow her to evaluate the accuracy and quality of our execution.
+
+
 # Requirements
 
 ## Problem statement
