@@ -111,7 +111,7 @@ The Hatfield Marine Science Center hosts four live data streams on various serve
 
 - OQ-2: How do we deploy our website on the same OSU/HMSC server as the HMSC website: https://hmsc.oregonstate.edu/? We will need to confirm OSU/HMSC IT approval and discuss hosting access. Owner: Alexander Jiang, coordinate between Marnie and OSU IT about this starting in winter term.
 
-- # Design Doc: Hatfield Live Data Public UI
+# Design Doc: Hatfield Live Data Public UI
 
 ## Overview
 
